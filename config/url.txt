@@ -1,0 +1,3 @@
+# What to tunnel: a port on this laptop (3000) or a full URL (http://localhost:3000).
+# The first line that is not a comment is used. Save, then Start / Restart the container.
+http://localhost:8095

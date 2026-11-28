@@ -1,0 +1,19 @@
+# Cloudflare quick tunnel for any local project.
+#   First time:  docker compose up -d --build   (or run .\tunnel.ps1 <port>)
+#   Afterwards:  Start / Stop "cloudflare-tunnel" in Docker Desktop.
+#   Target:      edit config/url.txt, then Start (or Restart) the container.
+#   Link:        Docker Desktop > cloudflare-tunnel > Logs  (changes on every start)
+name: cloudflare-tunnel
+
+services:
+  tunnel:
+    build: .
+    image: cloudflare-tunnel:local
+    container_name: cloudflare-tunnel
+    # stays stopped until you start it, also after a reboot
+    restart: "no"
+    volumes:
+      # a folder, not the file itself, so edits are always seen
+      - ./config:/config:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
